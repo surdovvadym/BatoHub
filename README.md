@@ -37,9 +37,35 @@ BatoHub is an independent, modular extension manager for Batocera. It brings add
 > [!WARNING]
 > RC2 is an experimental public pre-release. Back up your configuration, userdata and presets. Live validation was performed on one x86_64 Batocera system with NTFS userdata; broader hardware and OS compatibility is not yet validated. Do not force installation over an existing or unsupported setup.
 
-### 1. Download and verify via SSH
+### Open a Batocera shell (choose one method)
 
-Connect to Batocera via SSH as root. Close running games, BatoHub and the system Control Center. Run the following commands in the **Batocera SSH shell**, not Windows PowerShell. Internet access and `curl`, `sha256sum` and Python 3 are required.
+**Option A — SSH from another computer (recommended)**
+
+Connect your computer and Batocera to the same local network. Make sure SSH is enabled in Batocera and find its IP address in Network Settings. Open Windows PowerShell, Windows Terminal, or a Linux/macOS terminal and connect:
+
+```bash
+ssh root@batocera.local
+```
+
+If the hostname does not resolve, use the actual IP address of your Batocera machine (example only):
+
+```bash
+ssh root@192.168.1.100
+```
+
+Authenticate with your Batocera root password (the factory default is `linux` if unchanged). Verify the host identity when connecting for the first time. Password entry may not display any characters. Use a unique root password and do not expose SSH to the public internet.
+
+**Option B — Local console on Batocera**
+
+Connect a keyboard directly to the Batocera machine. On supported systems, press **Ctrl + Alt + F5** to open a separate text console (TTY), then log in as `root`. A separate TTY is preferable to a graphical terminal for installation because the installer procedure stops EmulationStation. After successful installation and restart, return to the graphical session (normally **Ctrl + Alt + F2**). Console shortcuts may vary by Batocera version/platform.
+
+See the [Batocera SSH and local terminal guide](https://wiki.batocera.org/access_the_batocera_via_ssh) for details.
+
+Both methods lead to the Batocera shell. The following commands run **on Batocera**, not in the Windows shell before connecting. Keep the SSH or TTY session open until the installation finishes.
+
+### 1. Download and verify from GitHub
+
+Close running games, BatoHub and the system Control Center; leave EmulationStation running for this step. Internet access and `curl`, `sha256sum` and Python 3 are required. Run in the **Batocera root shell** (SSH or local TTY).
 
 ```bash
 mkdir -p /userdata/backups/batohub-rc2 && \
@@ -56,7 +82,7 @@ python3 -B batohub-0.2.0-rc2.pyz check
 <details>
 <summary>Alternative: manual download and transfer (SCP)</summary>
 
-Download both the `.pyz` and matching `.sha256` files from the [RC2 release](https://github.com/surdovvadym/BatoHub/releases/tag/v0.2.0-rc2). Transfer them to `/userdata/backups/batohub-rc2/`, then run the following in Batocera SSH:
+Download both the `.pyz` and matching `.sha256` files from the [RC2 release](https://github.com/surdovvadym/BatoHub/releases/tag/v0.2.0-rc2). Transfer them to `/userdata/backups/batohub-rc2/`, then run the following in the Batocera root shell (SSH or TTY):
 
 ```bash
 cd /userdata/backups/batohub-rc2 && \
@@ -71,7 +97,7 @@ The same `MODE: FRESH` requirement applies.
 
 ### 2. Install
 
-In the same SSH session, with games and menus closed, run:
+In the same Batocera root shell (SSH or local TTY), with games and menus closed, run:
 
 ```bash
 cd /userdata/backups/batohub-rc2 && \
@@ -84,7 +110,7 @@ If an operation fails, save the exact output and investigate before retrying. Em
 
 ### 3. Open BatoHub
 
-Hold **L3 + R3** for one second. Open the **Catalog** to check and install ReShade separately. ReShade is not bundled with the installer.
+After a successful restart, you may close SSH or return from the local TTY to the graphical session. Hold **L3 + R3** for one second. Open the **Catalog** to check and install ReShade separately. ReShade is not bundled with the installer.
 
 ## Available modules
 
@@ -160,7 +186,7 @@ Removal archives the owned BatoHub installation under `/userdata/system/batohub-
 - Modified RC1 installations are unsupported. RC1 migration was tested in isolated fixtures, including on real NTFS.
 - Forced process interruption was tested; physical power loss was not tested.
 - The exact public repack differs from Candidate 07 only in its embedded README; it was verified locally, not installed again on real hardware.
-- The direct SSH download commands above use the published RC2 assets, but that exact download sequence has not been tested on live Batocera.
+- The direct terminal download commands above use the published RC2 assets, but that exact download sequence has not been tested on live Batocera. Installation through SSH was live-tested with Candidate 07; the separate local TTY workflow has not been independently tested.
 
 See the [full release notes](https://github.com/surdovvadym/BatoHub/releases/tag/v0.2.0-rc2) for further details.
 
