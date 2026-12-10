@@ -1,189 +1,173 @@
-# BatoHub
+<p align="center">
+  <img src="batohub-banner.jpg" alt="BatoHub — Extend your Batocera experience" width="100%">
+</p>
 
-**A controller-friendly extension manager for Batocera.**
+<h1 align="center">BatoHub</h1>
+<p align="center"><b>Extend your Batocera experience.</b><br>Independent extensions, one controller-friendly hub.</p>
 
-![Release](https://img.shields.io/badge/Release-0.2.0_RC2-blue)
-![Platform](https://img.shields.io/badge/Platform-Batocera-orange)
-![License](https://img.shields.io/badge/License-MIT-green)
-![Status](https://img.shields.io/badge/Status-Public_Preview-yellow)
-
-[Download BatoHub](https://github.com/surdovvadym/BatoHub/releases/tag/v0.2.0-rc2) · [ReShade](https://github.com/surdovvadym/BatoHub-ReShade) · [Report an issue](https://github.com/surdovvadym/BatoHub/issues)
+<p align="center">
+  <a href="https://github.com/surdovvadym/BatoHub/releases/tag/v0.2.0-rc2"><img alt="Public preview RC2" src="https://img.shields.io/badge/Public%20Preview-0.2.0%20RC2-B6F500?style=flat-square&labelColor=171F24"></a>
+  <img alt="Platform: Batocera" src="https://img.shields.io/badge/Platform-Batocera-A5B4BD?style=flat-square&labelColor=171F24">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-B6F500?style=flat-square&labelColor=171F24"></a>
+</p>
+<p align="center">
+  <a href="https://github.com/surdovvadym/BatoHub/releases/tag/v0.2.0-rc2"><b>Download RC2</b></a> &nbsp;·&nbsp;
+  <a href="#quick-install">Quick Install</a> &nbsp;·&nbsp;
+  <a href="https://github.com/surdovvadym/BatoHub-ReShade">ReShade</a> &nbsp;·&nbsp;
+  <a href="https://github.com/surdovvadym/BatoHub/issues">Report an issue</a>
+</p>
 
 ---
 
-## About
-
-BatoHub is an independent, modular extension manager for Batocera, designed to provide additional features through a unified, gamepad-friendly interface.
-
-It complements Batocera's built-in Control Center rather than replacing it.
+BatoHub is an independent, modular extension manager for Batocera. It brings additional features into one gamepad-friendly interface and complements, rather than replaces, Batocera's built-in Control Center.
 
 ## Features
 
-- Gamepad-friendly graphical interface
-- Independent module management
-- GitHub-powered module catalog
-- ReShade integration
-- Module installation, archiving and restoration
-- User preset preservation
-- Transactional core update engine
-- Rollback and integrity verification
-- Startup recovery mechanisms
-
-## Current release
-
-| Component | Version |
+| | |
 | :--- | :--- |
-| BatoHub Installer | 0.2.0 RC2 |
-| BatoHub Core | 0.9.8 |
-| Custom UI | 0.1.24 |
-| Hotkey Service | 0.6.1 |
-| ReShade | 0.8.4.0 (optional) |
+| **Controller-first interface** | Open BatoHub by holding **L3 + R3** for one second. |
+| **Modular extensions** | Install, archive, restore and remove modules independently. |
+| **GitHub catalog** | Discover supported extensions, including ReShade. |
+| **Graphics enhancement** | Use ReShade's effects, presets, compact and full-size overlays. |
+| **Data preservation** | Preserve user presets when removing module software. |
+| **Update infrastructure** | Transactional core update engine, integrity checks, rollback and startup recovery. Preview restrictions apply. |
+
+## Quick Install
 
 > [!WARNING]
-> This is an experimental pre-release. Back up your configuration, userdata and presets before installation. Live validation has been performed on one x86_64 Batocera system with NTFS userdata.
+> RC2 is an experimental public pre-release. Back up your configuration, userdata and presets. Live validation was performed on one x86_64 Batocera system with NTFS userdata; broader hardware and OS compatibility is not yet validated. Do not force installation over an existing or unsupported setup.
 
-## Installation
+### 1. Download and verify via SSH
 
-### 1. Download
-
-Download the installer and matching SHA-256 file from the [Releases](https://github.com/surdovvadym/BatoHub/releases/tag/v0.2.0-rc2) page.
-
-- `batohub-0.2.0-rc2.pyz`
-- `batohub-0.2.0-rc2.pyz.sha256`
-
-Transfer both files to:
-
-`/userdata/backups/batohub-rc2/`
-
-Connect to Batocera via SSH as root. Close all games and menus.
-
-### 2. Verify
+Connect to Batocera via SSH as root. Close running games, BatoHub and the system Control Center. Run the following commands in the **Batocera SSH shell**, not Windows PowerShell. Internet access and `curl`, `sha256sum` and Python 3 are required.
 
 ```bash
-cd /userdata/backups/batohub-rc2
-
+mkdir -p /userdata/backups/batohub-rc2 && \
+cd /userdata/backups/batohub-rc2 && \
+curl -fL -O https://github.com/surdovvadym/BatoHub/releases/download/v0.2.0-rc2/batohub-0.2.0-rc2.pyz && \
+curl -fL -O https://github.com/surdovvadym/BatoHub/releases/download/v0.2.0-rc2/batohub-0.2.0-rc2.pyz.sha256 && \
 sha256sum -c batohub-0.2.0-rc2.pyz.sha256 && \
 python3 -B batohub-0.2.0-rc2.pyz verify && \
 python3 -B batohub-0.2.0-rc2.pyz check
 ```
 
-Proceed with a fresh installation only if all checks succeed and the installer reports `MODE: FRESH`.
+**Proceed with a fresh installation only if every check succeeds and the installer reports `MODE: FRESH`.** Investigate unexpected files or hotkey conflicts; do not delete them blindly. Existing installations are subject to the migration restrictions below.
 
-Do not force installation over an existing or unsupported installation.
+<details>
+<summary>Alternative: manual download and transfer (SCP)</summary>
 
-### 3. Install
+Download both the `.pyz` and matching `.sha256` files from the [RC2 release](https://github.com/surdovvadym/BatoHub/releases/tag/v0.2.0-rc2). Transfer them to `/userdata/backups/batohub-rc2/`, then run the following in Batocera SSH:
 
 ```bash
-/etc/init.d/S31emulationstation stop
+cd /userdata/backups/batohub-rc2 && \
+sha256sum -c batohub-0.2.0-rc2.pyz.sha256 && \
+python3 -B batohub-0.2.0-rc2.pyz verify && \
+python3 -B batohub-0.2.0-rc2.pyz check
+```
 
+The same `MODE: FRESH` requirement applies.
+
+</details>
+
+### 2. Install
+
+In the same SSH session, with games and menus closed, run:
+
+```bash
+cd /userdata/backups/batohub-rc2 && \
+/etc/init.d/S31emulationstation stop && \
 python3 -B batohub-0.2.0-rc2.pyz install && \
 /etc/init.d/S31emulationstation start
 ```
 
 If an operation fails, save the exact output and investigate before retrying. EmulationStation may remain stopped. Do not delete recovery data.
 
-### 4. Open BatoHub
+### 3. Open BatoHub
 
-Hold **L3 + R3** for one second.
-
-ReShade can be installed separately from the BatoHub catalog.
-
----
+Hold **L3 + R3** for one second. Open the **Catalog** to check and install ReShade separately. ReShade is not bundled with the installer.
 
 ## Available modules
 
 ### ReShade
 
-An independent graphics enhancement module for Batocera.
+Independent graphics enhancement for Batocera: post-processing effects, presets, and gamepad-friendly compact and full-size overlays.
 
-- Post-processing effects
-- Gamepad-friendly interface
-- Compact and full-size overlays
-- Preset management
-- Independent installation and removal
+[Explore BatoHub ReShade →](https://github.com/surdovvadym/BatoHub-ReShade)
 
-[Explore BatoHub ReShade](https://github.com/surdovvadym/BatoHub-ReShade)
+### Roadmap
 
----
+A game translation and voice module is planned. It is not available in this release.
+
+## Current release
+
+| Component | Version |
+| :--- | :--- |
+| BatoHub Installer | [0.2.0 RC2](https://github.com/surdovvadym/BatoHub/releases/tag/v0.2.0-rc2) |
+| BatoHub Core | 0.9.8 (preview) |
+| Custom UI | 0.1.24 (included) |
+| Hotkey Service | 0.6.1 |
+| ReShade | [0.8.4.0](https://github.com/surdovvadym/BatoHub-ReShade/releases/tag/v0.8.4.0) (optional) |
 
 ## Advanced management
 
 <details>
 <summary><b>Migration from RC1</b></summary>
 
-Only the exact, unmodified RC1 installation is supported.
+Only the exact, unmodified RC1 installation is supported. No installed, disabled or archived modules, pending operations or residual legacy code/cache may be present. Modified development installations are unsupported.
 
-No installed, disabled or archived modules, pending transactions or residual legacy code/cache may be present.
-
-Back up your data, close games and menus, and verify the RC2 archive before proceeding.
+Back up first, close games and menus, and verify the RC2 archive with `sha256sum` and `verify` as above. Run this read-only migration preflight:
 
 ```bash
-cd /userdata/backups/batohub-rc2
-
+cd /userdata/backups/batohub-rc2 && \
 python3 -B batohub-0.2.0-rc2.pyz migration-check
 ```
 
 Only if the migration check succeeds:
 
 ```bash
-/etc/init.d/S31emulationstation stop
-
+/etc/init.d/S31emulationstation stop && \
 python3 -B batohub-0.2.0-rc2.pyz migrate && \
 /etc/init.d/S31emulationstation start
 ```
 
-Resume interrupted migration using the same installer and the `migrate` command, not `recover`.
-
-Automatic boot continuation and whole-migration rollback are not available. Do not force failed migrations.
+Resume an interrupted migration explicitly with `migrate` using the exact same installer archive, not `recover`. Automatic boot continuation and whole-migration rollback are not available. Never force a failed migration preflight.
 
 </details>
 
 <details>
 <summary><b>Uninstallation</b></summary>
 
-Remove all installed, disabled and archived modules through BatoHub first.
-
-To preserve ReShade presets, choose the permanent module removal option that keeps presets.
-
-Close games and menus.
+Remove all installed, disabled and archived modules through BatoHub first. To preserve ReShade presets, choose the permanent module removal option that keeps presets, not removal with presets. Close games and menus. Keep the same installer available.
 
 ```bash
-cd /userdata/backups/batohub-rc2
-
-/etc/init.d/S31emulationstation stop
-
+cd /userdata/backups/batohub-rc2 && \
+/etc/init.d/S31emulationstation stop && \
 python3 -B batohub-0.2.0-rc2.pyz remove && \
 /etc/init.d/S31emulationstation start
 ```
 
-The installer archives the owned BatoHub installation under:
-
-`/userdata/system/batohub-recovery/`
-
-External user presets are preserved. Do not manually delete the recovery directory.
+Removal archives the owned BatoHub installation under `/userdata/system/batohub-recovery/` and preserves external presets. Do not manually delete this directory. `status` reports ownership and installation state. `recover` is for interrupted installation or removal, not RC1 migration; investigate errors before invoking it.
 
 </details>
 
 <details>
-<summary><b>Known limitations</b></summary>
+<summary><b>Known limitations and update policy</b></summary>
 
-- Core updates and rollback require no installed, disabled or archived modules and no conflicting pending transactions.
-- The current core update bridge supports reviewed preview versions 0.9.8 and 0.9.9 only.
-- Version 0.9.9 was a synthetic test target, not a public release.
-- End-to-end core updates from live GitHub releases have not been verified on the real UI.
-- Pre-releases are not automatically selected by current releases/latest clients.
-- Modified RC1 installations are unsupported.
-- RC1 migration was tested in isolated fixtures.
-- Physical power loss has not been tested.
-- Broader hardware compatibility has not yet been validated.
+- Core updates and rollback require no installed, disabled or archived modules and no conflicting pending operations.
+- The current bridge only supports reviewed preview versions 0.9.8 and 0.9.9. Version 0.9.9 was a synthetic test target, not a public release.
+- End-to-end core updates from a live GitHub release have not been verified on the real UI. ReShade installation from GitHub has been verified.
+- Pre-releases are not automatically selected by current `releases/latest` clients.
+- Modified RC1 installations are unsupported. RC1 migration was tested in isolated fixtures, including on real NTFS.
+- Forced process interruption was tested; physical power loss was not tested.
+- The exact public repack differs from Candidate 07 only in its embedded README; it was verified locally, not installed again on real hardware.
+- The direct SSH download commands above use the published RC2 assets, but that exact download sequence has not been tested on live Batocera.
 
-See the full release notes for additional information.
+See the [full release notes](https://github.com/surdovvadym/BatoHub/releases/tag/v0.2.0-rc2) for further details.
 
 </details>
 
-## Testing
-
-Candidate 07 validation results:
+<details>
+<summary><b>Testing — Candidate 07</b></summary>
 
 | Test suite | Result |
 | :--- | ---: |
@@ -195,25 +179,23 @@ Candidate 07 validation results:
 | Original system restoration | 10/10 |
 | **Total check executions** | **242/242** |
 
-The total includes repeated regression checks and live checklist items, not 242 unique scenarios.
+The laboratories simulated services and networking. The total includes repeated regression checks and developer-reported live checklist items, not 242 unique scenarios.
+
+</details>
 
 ## Project ecosystem
 
-| Repository | Description |
+| Repository | Purpose |
 | :--- | :--- |
 | [BatoHub](https://github.com/surdovvadym/BatoHub) | Core and installer |
-| [BatoHub Custom UI](https://github.com/surdovvadym/BatoHub-CustomUI) | Graphical interface |
+| [BatoHub Custom UI](https://github.com/surdovvadym/BatoHub-CustomUI) | Controller-friendly interface |
 | [BatoHub ReShade](https://github.com/surdovvadym/BatoHub-ReShade) | Graphics enhancement module |
-| [BatoHub Catalog](https://github.com/surdovvadym/BatoHub-Catalog) | Official BatoHub module catalog |
+| [BatoHub Catalog](https://github.com/surdovvadym/BatoHub-Catalog) | BatoHub module catalog |
 
 ## License
 
-BatoHub's own code is licensed under the [MIT License](LICENSE).
-
-Separate modules have their own licenses and third-party notices.
+BatoHub's own code is licensed under the [MIT License](LICENSE). Separate modules have their own licenses and third-party notices.
 
 ---
 
-*BatoHub is an independent community project and is not an official Batocera component.*
-
-Copyright © 2026 Vadym Surdov
+<p align="center"><b>BatoHub</b> · An independent community project, not an official Batocera component.<br>Copyright © 2026 Vadym Surdov</p>
